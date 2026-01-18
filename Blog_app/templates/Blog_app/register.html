@@ -1,0 +1,92 @@
+{% extends 'Blog_app/base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="card auth-card">
+        <h1 class="text-center mb-4">Create Account</h1>
+        <p class="text-center page-subtitle mb-8">Join our community of writers and readers.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-error mb-4">
+                {% for error in form.non_field_errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <span class="text-error">
+                    {% for error in field.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </span>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary btn-block">Register Now</button>
+        </form>
+
+        <p class="text-center mt-6 text-muted">
+            Already have an account? <a href="/admin/login/" class="text-primary font-medium">Login here</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 60vh;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 480px;
+        padding: 2.5rem;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+
+    .alert-error {
+        background-color: #fee2e2;
+        border-left: 4px solid #ef4444;
+        color: #b91c1c;
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .text-error {
+        color: #ef4444;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .text-muted {
+        color: var(--text-muted);
+    }
+
+    .text-primary {
+        color: var(--primary-color);
+    }
+
+    .font-medium {
+        font-weight: 500;
+    }
+
+    .mt-6 {
+        margin-top: 1.5rem;
+    }
+</style>
+{% endblock %}

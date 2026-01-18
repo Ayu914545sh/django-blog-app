@@ -1,0 +1,190 @@
+{% extends 'Blog_app/base.html' %}
+
+{% block content %}
+<div class="page-header text-center">
+    <h1 class="page-title">Unlock Full Potential</h1>
+    <p class="page-subtitle">Choose a plan that powers your storytelling.</p>
+</div>
+
+<div class="plans-container">
+    <!-- Basic Plan -->
+    <div class="card plan-card">
+        <div class="plan-header">
+            <h2 class="plan-name">Basic</h2>
+            <div class="plan-price">
+                <span class="currency">$</span>99<span class="period">/mo</span>
+            </div>
+        </div>
+        <div class="plan-body">
+            <ul class="plan-features">
+                <li class="feature-included"><i class="fas fa-check-circle"></i> Post 30 blogs/month</li>
+                <li class="feature-excluded"><i class="fas fa-times-circle"></i> Turn Readers into Subscribers</li>
+                <li class="feature-excluded"><i class="fas fa-times-circle"></i> Add Paywalls</li>
+            </ul>
+        </div>
+        <div class="plan-footer">
+            <a href="{% url 'payment' 99 %}" class="btn btn-outline btn-block">Select Basic</a>
+        </div>
+    </div>
+
+    <!-- Standard Plan -->
+    <div class="card plan-card featured-plan">
+        <div class="featured-badge">Most Popular</div>
+        <div class="plan-header">
+            <h2 class="plan-name">Standard</h2>
+            <div class="plan-price">
+                <span class="currency">$</span>199<span class="period">/mo</span>
+            </div>
+        </div>
+        <div class="plan-body">
+            <ul class="plan-features">
+                <li class="feature-included"><i class="fas fa-check-circle"></i> Post 100 blogs/month</li>
+                <li class="feature-included"><i class="fas fa-check-circle"></i> Turn Readers into Subscribers</li>
+                <li class="feature-excluded"><i class="fas fa-times-circle"></i> Add Paywalls</li>
+            </ul>
+        </div>
+        <div class="plan-footer">
+            <a href="{% url 'payment' 199 %}" class="btn btn-primary btn-block">Select Standard</a>
+        </div>
+    </div>
+
+    <!-- Premium Plan -->
+    <div class="card plan-card">
+        <div class="plan-header">
+            <h2 class="plan-name">Premium</h2>
+            <div class="plan-price">
+                <span class="currency">$</span>299<span class="period">/mo</span>
+            </div>
+        </div>
+        <div class="plan-body">
+            <ul class="plan-features">
+                <li class="feature-included"><i class="fas fa-check-circle"></i> Post unlimited blogs/month</li>
+                <li class="feature-included"><i class="fas fa-check-circle"></i> Turn Readers into Subscribers</li>
+                <li class="feature-included"><i class="fas fa-check-circle"></i> Add Paywalls</li>
+            </ul>
+        </div>
+        <div class="plan-footer">
+            <a href="{% url 'payment' 299 %}" class="btn btn-outline btn-block">Select Premium</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .plans-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        padding: 2rem 0;
+    }
+
+    .plan-card {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+
+    .plan-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .featured-plan {
+        border-color: var(--primary-color);
+        box-shadow: var(--shadow-lg);
+        transform: scale(1.02);
+        z-index: 10;
+    }
+
+    .featured-plan:hover {
+        transform: scale(1.02) translateY(-5px);
+    }
+
+    .featured-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        background: var(--primary-color);
+        color: white;
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.4rem;
+        letter-spacing: 1px;
+    }
+
+    .plan-header {
+        padding: 2.5rem 2rem 1.5rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border-color);
+        background: var(--bg-body);
+    }
+
+    .plan-name {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+    }
+
+    .plan-price {
+        font-family: var(--font-display);
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--text-main);
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+    }
+
+    .currency {
+        font-size: 1.5rem;
+        margin-right: 0.25rem;
+    }
+
+    .period {
+        font-size: 1rem;
+        color: var(--text-muted);
+        font-weight: 400;
+    }
+
+    .plan-body {
+        padding: 2rem;
+        flex-grow: 1;
+    }
+
+    .plan-features li {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--text-main);
+    }
+
+    .feature-included i {
+        color: #10b981;
+        /* Green */
+    }
+
+    .feature-excluded {
+        color: var(--text-light);
+        text-decoration: line-through;
+    }
+
+    .feature-excluded i {
+        color: var(--text-light);
+    }
+
+    .plan-footer {
+        padding: 2rem;
+        text-align: center;
+    }
+</style>
+{% endblock %}
